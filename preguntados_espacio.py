@@ -18,20 +18,20 @@ fuentes_personalizadas = {}
 def cargar_fuentes():
     global fuentes_personalizadas
     try:
-        fuentes_personalizadas["titulo"] = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\matcha\\Matcha Cih.ttf", 56)
-        fuentes_personalizadas["subtitulo_titulo"] = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\matcha\\Matcha Cih.ttf", 30)
+        fuentes_personalizadas["titulo"] = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\matcha\\Matcha Cih.ttf", 72)
+        fuentes_personalizadas["subtitulo_titulo"] = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\matcha\\Matcha Cih.ttf", 36)
     except:
         pass
     try:
-        fuentes_personalizadas["pregunta"] = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\matcha\\Matcha Cih.ttf", 40)
+        fuentes_personalizadas["pregunta"] = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\matcha\\Matcha Cih.ttf", 48)
     except:
-        fuentes_personalizadas["pregunta"] = pygame.font.SysFont("Arial", 40, bold=True)
+        fuentes_personalizadas["pregunta"] = pygame.font.SysFont("Arial", 48, bold=True)
     try:
-        fuentes_personalizadas["opcion"] = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\dacomment\\Dacomment.ttf", 24)
+        fuentes_personalizadas["opcion"] = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\dacomment\\Dacomment.ttf", 28)
     except:
         pass
     try:
-        fuentes_personalizadas["mensaje"] = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\trend\\Trend Bold.otf", 28)
+        fuentes_personalizadas["mensaje"] = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\trend\\Trend Bold.otf", 32)
     except:
         pass
 
@@ -41,7 +41,7 @@ def cargar_imagenes():
     global imagenes, imagen_fondo, imagen_fondo_juego, imagen_fondo_preguntas
     try:
         imagen_fondo = pygame.image.load(carpeta_imagenes + "\\espacio.png")
-        imagen_fondo = pygame.transform.scale(imagen_fondo, (ANCHO + 200, ALTO + 200))
+        imagen_fondo = pygame.transform.scale(imagen_fondo, (ANCHO + 400, ALTO + 200))
     except:
         pass
     try:
@@ -56,119 +56,119 @@ def cargar_imagenes():
         imagen_fondo_preguntas = None
     try:
         imagenes["sol"] = pygame.image.load(carpeta_imagenes + "\\sol.png")
-        imagenes["sol"] = pygame.transform.scale(imagenes["sol"], (300, 300))
+        imagenes["sol"] = pygame.transform.scale(imagenes["sol"], (420, 420))
     except:
         pass
     try:
         imagenes["luna"] = pygame.image.load(carpeta_imagenes + "\\luna.png")
-        imagenes["luna"] = pygame.transform.scale(imagenes["luna"], (300, 300))
+        imagenes["luna"] = pygame.transform.scale(imagenes["luna"], (420, 420))
     except:
         pass
     try:
         imagenes["saturno"] = pygame.image.load(carpeta_imagenes + "\\saturno.png")
-        imagenes["saturno"] = pygame.transform.scale(imagenes["saturno"], (80, 80))
+        imagenes["saturno"] = pygame.transform.scale(imagenes["saturno"], (100, 100))
     except:
         pass
     try:
         imagenes["marte"] = pygame.image.load(carpeta_imagenes + "\\marte.png")
-        imagenes["marte"] = pygame.transform.scale(imagenes["marte"], (80, 80))
+        imagenes["marte"] = pygame.transform.scale(imagenes["marte"], (100, 100))
     except:
         pass
     try:
         imagenes["estrellas"] = pygame.image.load(carpeta_imagenes + "\\estrella.png")
-        imagenes["estrellas"] = pygame.transform.scale(imagenes["estrellas"], (80, 80))
+        imagenes["estrellas"] = pygame.transform.scale(imagenes["estrellas"], (100, 100))
     except:
         pass
     try:
         imagenes["tierra"] = pygame.image.load(carpeta_imagenes + "\\tierra.png")
-        imagenes["tierra"] = pygame.transform.scale(imagenes["tierra"], (80, 80))
+        imagenes["tierra"] = pygame.transform.scale(imagenes["tierra"], (100, 100))
     except:
         pass
     try:
         imagenes["cohete"] = pygame.image.load(carpeta_imagenes + "\\nave.png")
-        imagenes["cohete"] = pygame.transform.scale(imagenes["cohete"], (80, 80))
+        imagenes["cohete"] = pygame.transform.scale(imagenes["cohete"], (100, 100))
     except:
         pass
     try:
         imagenes["barco"] = pygame.image.load(carpeta_imagenes + "\\barco.png")
-        imagenes["barco"] = pygame.transform.scale(imagenes["barco"], (300, 300))
+        imagenes["barco"] = pygame.transform.scale(imagenes["barco"], (420, 420))
     except:
         pass
     try:
         imagenes["avion"] = pygame.image.load(carpeta_imagenes + "\\nave.png")
-        imagenes["avion"] = pygame.transform.scale(imagenes["avion"], (80, 80))
+        imagenes["avion"] = pygame.transform.scale(imagenes["avion"], (100, 100))
     except:
         pass
     try:
         imagenes["nave"] = pygame.image.load(carpeta_imagenes + "\\nave.png")
-        imagenes["nave"] = pygame.transform.scale(imagenes["nave"], (300, 300))
+        imagenes["nave"] = pygame.transform.scale(imagenes["nave"], (420, 420))
     except:
         pass
     try:
         imagenes["auto"] = pygame.image.load(carpeta_imagenes + "\\auto.png")
-        imagenes["auto"] = pygame.transform.scale(imagenes["auto"], (300, 300))
+        imagenes["auto"] = pygame.transform.scale(imagenes["auto"], (420, 420))
     except:
         pass
     try:
         imagenes["nube"] = pygame.image.load(carpeta_imagenes + "\\nube.png")
-        imagenes["nube"] = pygame.transform.scale(imagenes["nube"], (300, 300))
+        imagenes["nube"] = pygame.transform.scale(imagenes["nube"], (420, 420))
     except:
         pass
     try:
         imagenes["bola_fuego"] = pygame.image.load(carpeta_imagenes + "\\BOLA DE FUEGO.png")
-        imagenes["bola_fuego"] = pygame.transform.scale(imagenes["bola_fuego"], (300, 300))
+        imagenes["bola_fuego"] = pygame.transform.scale(imagenes["bola_fuego"], (420, 420))
     except:
         pass
     try:
         imagenes["astronauta"] = pygame.image.load(carpeta_imagenes + "\\astronauta.png")
-        imagenes["astronauta"] = pygame.transform.scale(imagenes["astronauta"], (300, 300))
+        imagenes["astronauta"] = pygame.transform.scale(imagenes["astronauta"], (420, 420))
     except:
         pass
     try:
         imagenes["cavernicola"] = pygame.image.load(carpeta_imagenes + "\\cavernicola.png")
-        imagenes["cavernicola"] = pygame.transform.scale(imagenes["cavernicola"], (300, 300))
+        imagenes["cavernicola"] = pygame.transform.scale(imagenes["cavernicola"], (420, 420))
     except:
         pass
     try:
         imagenes["futbolista"] = pygame.image.load(carpeta_imagenes + "\\futbolista.png")
-        imagenes["futbolista"] = pygame.transform.scale(imagenes["futbolista"], (300, 300))
+        imagenes["futbolista"] = pygame.transform.scale(imagenes["futbolista"], (420, 420))
     except:
         pass
     try:
         imagenes["arcoiris"] = pygame.image.load(carpeta_imagenes + "\\arco iris.png")
-        imagenes["arcoiris"] = pygame.transform.scale(imagenes["arcoiris"], (300, 300))
+        imagenes["arcoiris"] = pygame.transform.scale(imagenes["arcoiris"], (420, 420))
     except:
         pass
     try:
         imagenes["estrella"] = pygame.image.load(carpeta_imagenes + "\\estrella.png")
-        imagenes["estrella"] = pygame.transform.scale(imagenes["estrella"], (300, 300))
+        imagenes["estrella"] = pygame.transform.scale(imagenes["estrella"], (420, 420))
     except:
         pass
     try:
         imagenes["planeta_anillos"] = pygame.image.load(carpeta_imagenes + "\\planeta anillos.png")
-        imagenes["planeta_anillos"] = pygame.transform.scale(imagenes["planeta_anillos"], (300, 300))
+        imagenes["planeta_anillos"] = pygame.transform.scale(imagenes["planeta_anillos"], (420, 420))
     except:
         pass
     try:
         imagenes["planeta_tierra"] = pygame.image.load(carpeta_imagenes + "\\planeta tierra.png")
-        imagenes["planeta_tierra"] = pygame.transform.scale(imagenes["planeta_tierra"], (300, 300))
+        imagenes["planeta_tierra"] = pygame.transform.scale(imagenes["planeta_tierra"], (420, 420))
     except:
         pass
     try:
         imagenes["planeta_malo"] = pygame.image.load(carpeta_imagenes + "\\planeta malo.png")
-        imagenes["planeta_malo"] = pygame.transform.scale(imagenes["planeta_malo"], (300, 300))
+        imagenes["planeta_malo"] = pygame.transform.scale(imagenes["planeta_malo"], (420, 420))
     except:
         pass
     try:
         imagenes["planeta_luna"] = pygame.image.load(carpeta_imagenes + "\\planeta luna.png")
-        imagenes["planeta_luna"] = pygame.transform.scale(imagenes["planeta_luna"], (300, 300))
+        imagenes["planeta_luna"] = pygame.transform.scale(imagenes["planeta_luna"], (420, 420))
     except:
         pass
 
 cargar_imagenes()
 
-ANCHO = 800
-ALTO = 600
+ANCHO = 1280
+ALTO = 720
 pantalla = pygame.display.set_mode((ANCHO, ALTO))
 pygame.display.set_caption("PREGUNTADOS KIDS - Una super aventura espacial!")
 reloj = pygame.time.Clock()
@@ -419,7 +419,7 @@ class Boton:
         if self.tipo_imagen:
             centro_x = self.rect.centerx
             centro_y = self.rect.centery
-            dibujar_opcion(self.tipo_imagen, centro_x, centro_y, 100)
+            dibujar_opcion(self.tipo_imagen, centro_x, centro_y, 130)
         else:
             texto_surface = fuente_opcion.render(self.texto, True, NEGRO)
             texto_rect = texto_surface.get_rect(center=self.rect.center)
@@ -607,19 +607,19 @@ def dibujar_opcion(tipo, x, y, radio):
         dibujar_planetas(x, y)
 
 def dibujar_imagen(tipo, x, y):
-    dibujar_opcion(tipo, x, y, 104)
+    dibujar_opcion(tipo, x, y, 140)
 
 def dibujar_corazones(vidas):
     for i in range(vidas):
-        x = 30 + i * 40
-        y = 30
-        pygame.draw.circle(pantalla, ROJO, (x + 10, y + 10), 12)
-        pygame.draw.circle(pantalla, ROJO, (x + 30, y + 10), 12)
-        pygame.draw.polygon(pantalla, ROJO, [(x, y + 18), (x + 20, y + 35), (x + 40, y + 18)])
+        x = 40 + i * 50
+        y = 40
+        pygame.draw.circle(pantalla, ROJO, (x + 12, y + 12), 15)
+        pygame.draw.circle(pantalla, ROJO, (x + 38, y + 12), 15)
+        pygame.draw.polygon(pantalla, ROJO, [(x, y + 22), (x + 25, y + 42), (x + 50, y + 22)])
 
 def pantalla_inicio():
     ejecutando = True
-    boton_jugar = Boton(300, 500, 200, 60, "¡JUGAR!", COLOR_BOTON)
+    boton_jugar = Boton(540, 580, 220, 70, "¡JUGAR!", COLOR_BOTON)
     
     while ejecutando:
         dibujar_fondo_menu()
@@ -628,27 +628,27 @@ def pantalla_inicio():
         subtitulo_texto = "¡Una Aventura Espacial!"
         subtitulo_borde_negro = fuente_subtitulo.render(subtitulo_texto, True, NEGRO)
         subtitulo = fuente_subtitulo.render(subtitulo_texto, True, AZUL)
-        subtitulo_rect = subtitulo.get_rect(center=(ANCHO//2, 60))
-        
+        subtitulo_rect = subtitulo.get_rect(center=(ANCHO//2, 80))
+
         for offset in range(6, 0, -1):
             pantalla.blit(subtitulo_borde_negro, (subtitulo_rect.x - offset, subtitulo_rect.y - offset))
-        
+
         pantalla.blit(subtitulo, subtitulo_rect)
-        
+
         titulo_texto = "PREGUNTADOS KIDS"
         titulo_borde_rojo = fuente_titulo.render(titulo_texto, True, ROJO)
         titulo_borde_negro = fuente_titulo.render(titulo_texto, True, NEGRO)
-        
+
         for offset in range(8, 2, -1):
-            titulo_rect_borde2 = titulo_borde_rojo.get_rect(center=(ANCHO//2 - offset, 120 - offset))
+            titulo_rect_borde2 = titulo_borde_rojo.get_rect(center=(ANCHO//2 - offset, 170 - offset))
             pantalla.blit(titulo_borde_rojo, titulo_rect_borde2)
-        
+
         for offset in range(3, 1, -1):
-            titulo_rect_borde3 = titulo_borde_negro.get_rect(center=(ANCHO//2 - offset, 120 - offset))
+            titulo_rect_borde3 = titulo_borde_negro.get_rect(center=(ANCHO//2 - offset, 170 - offset))
             pantalla.blit(titulo_borde_negro, titulo_rect_borde3)
-        
+
         titulo = fuente_titulo.render(titulo_texto, True, AMARILLO)
-        titulo_rect = titulo.get_rect(center=(ANCHO//2, 120))
+        titulo_rect = titulo.get_rect(center=(ANCHO//2, 170))
         pantalla.blit(titulo, titulo_rect)
         
         
@@ -683,18 +683,18 @@ def pantalla_juego():
         dibujar_fondo_juego()
         
         dibujar_corazones(vidas)
-        
+
         puntaje_text = fuente_puntaje.render(f"Puntaje: {puntaje}", True, AMARILLO)
-        pantalla.blit(puntaje_text, (ANCHO - 180, 20))
+        pantalla.blit(puntaje_text, (ANCHO - 200, 30))
         
         if pregunta_actual < len(preguntas_mezcladas):
             pregunta = preguntas_mezcladas[pregunta_actual]
             
             pregunta_con_signos = "¿" + pregunta["pregunta"] + "?"
             
-            dibujar_imagen(pregunta["imagen"], ANCHO - 130, 220)
-            
-            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, 275, 210, 400)
+            dibujar_imagen(pregunta["imagen"], ANCHO - 150, 250)
+
+            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, 450, 250, 600)
             
             if opciones_actuales is None:
                 opciones_originales = pregunta["opciones"]
@@ -710,59 +710,60 @@ def pantalla_juego():
             
             opciones = opciones_actuales
             botones = []
-            
-            gap = 16
-            tamano_imagen = int((ANCHO - 32) / 3)
-            padding = 10
-            
+
+            gap = 20
+            tamano_imagen = int((ANCHO - 80) / 3)
+            padding = 40
+            y_opciones = 500
+
             if not mostrar_resultado:
                 for i, opcion in enumerate(opciones):
                     x = padding + i * (tamano_imagen + gap)
-                    y = 420
-                    boton = Boton(x, y, tamano_imagen, tamano_imagen, opcion["nombre"], COLOR_BOTON)
+                    y = y_opciones
+                    boton = Boton(x, y, tamano_imagen, tamano_imagen + 20, opcion["nombre"], COLOR_BOTON)
                     boton.tipo_imagen = opcion["tipo"]
                     botones.append(boton)
                     boton.dibujar(pantalla)
             else:
                 for i, opcion in enumerate(opciones):
                     x = padding + i * (tamano_imagen + gap)
-                    y = 420
+                    y = y_opciones
                     if i == indice_correcto:
                         color = COLOR_BOTON_CORRECTO
                     elif respuestas.get(pregunta_actual) == i and not resultado_correcto:
                         color = COLOR_BOTON_INCORRECTO
                     else:
                         color = (100, 100, 100)
-                    boton = Boton(x, y, tamano_imagen, tamano_imagen, opcion["nombre"], color)
+                    boton = Boton(x, y, tamano_imagen, tamano_imagen + 20, opcion["nombre"], color)
                     boton.tipo_imagen = opcion["tipo"]
                     botones.append(boton)
                     boton.dibujar(pantalla)
                 
-                fuente_explicacion = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\coolvetica\\Coolvetica Rg.otf", 29)
+                fuente_explicacion = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\coolvetica\\Coolvetica Rg.otf", 34)
                 texto_explicacion = pregunta["explicacion"]
                 palabras = texto_explicacion.split()
                 mitad = len(palabras) // 2
                 linea1 = " ".join(palabras[:mitad])
                 linea2 = " ".join(palabras[mitad:])
-                
+
                 texto1_borde = fuente_explicacion.render(linea1, True, NEGRO)
-                rect1_borde = texto1_borde.get_rect(center=(ANCHO//2, 355))
+                rect1_borde = texto1_borde.get_rect(center=(ANCHO//2, 420))
                 pantalla.blit(texto1_borde, rect1_borde)
-                
+
                 texto1 = fuente_explicacion.render(linea1, True, BLANCO)
-                rect1 = texto1.get_rect(center=(ANCHO//2, 355))
+                rect1 = texto1.get_rect(center=(ANCHO//2, 420))
                 pantalla.blit(texto1, rect1)
-                
+
                 texto2_borde = fuente_explicacion.render(linea2, True, NEGRO)
-                rect2_borde = texto2_borde.get_rect(center=(ANCHO//2, 395))
+                rect2_borde = texto2_borde.get_rect(center=(ANCHO//2, 465))
                 pantalla.blit(texto2_borde, rect2_borde)
-                
+
                 texto2 = fuente_explicacion.render(linea2, True, BLANCO)
-                rect2 = texto2.get_rect(center=(ANCHO//2, 395))
+                rect2 = texto2.get_rect(center=(ANCHO//2, 465))
                 pantalla.blit(texto2, rect2)
-                
+
                 if boton_continuar is None:
-                    boton_continuar = Boton(300, 530, 200, 50, "Continuar", BLANCO)
+                    boton_continuar = Boton(540, 640, 220, 55, "Continuar", BLANCO)
                 boton_continuar.dibujar(pantalla)
             
             progreso = fuente_opcion.render(f"Pregunta {pregunta_actual + 1}/{len(preguntas)}", True, (150, 150, 150))
@@ -803,28 +804,28 @@ def pantalla_juego():
 
 def pantalla_game_over(puntaje):
     ejecutando = True
-    boton_reiniciar = Boton(300, 400, 200, 60, "Jugar de nuevo", COLOR_BOTON)
-    
+    boton_reiniciar = Boton(530, 500, 240, 70, "Jugar de nuevo", COLOR_BOTON)
+
     while ejecutando:
         dibujar_fondo_juego()
-        
+
         titulo = fuente_titulo.render("¡Fin del juego!", True, AMARILLO)
-        titulo_rect = titulo.get_rect(center=(ANCHO//2, 150))
+        titulo_rect = titulo.get_rect(center=(ANCHO//2, 200))
         pantalla.blit(titulo, titulo_rect)
-        
+
         puntaje_text = fuente_pregunta.render(f"Tu puntaje: {puntaje}", True, CELESTE)
-        puntaje_rect = puntaje_text.get_rect(center=(ANCHO//2, 250))
+        puntaje_rect = puntaje_text.get_rect(center=(ANCHO//2, 320))
         pantalla.blit(puntaje_text, puntaje_rect)
-        
+
         if puntaje >= 500:
             mensaje = "¡Eres un experto del espacio! 🌟"
         elif puntaje >= 300:
             mensaje = "¡Muy bien! ¡Sigue aprendiendo! 🚀"
         else:
             mensaje = "¡Sigue intentando! ¡Tú puedes! 💪"
-        
+
         mensaje_text = fuente_mensaje.render(mensaje, True, VERDE)
-        mensaje_rect = mensaje_text.get_rect(center=(ANCHO//2, 330))
+        mensaje_rect = mensaje_text.get_rect(center=(ANCHO//2, 420))
         pantalla.blit(mensaje_text, mensaje_rect)
         
         boton_reiniciar.dibujar(pantalla)
