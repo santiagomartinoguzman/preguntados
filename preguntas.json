@@ -1,0 +1,74 @@
+[
+    {
+        "pregunta": "¿Cuál es el astro más grande que brilla de día?",
+        "imagen": "sol",
+        "opciones": [
+            {"tipo": "bola_fuego", "nombre": "Bola de Fuego"},
+            {"tipo": "sol", "nombre": "Sol"},
+            {"tipo": "nube", "nombre": "Nube"}
+        ],
+        "correcta": 1,
+        "explicacion_correcta": "¡Exacto! El Sol es la estrella que nos da luz y calor.",
+        "explicacion_incorrecta": "¡Buen intento! Pero recuerda que el Sol es el que brilla de día."
+    },
+    {
+        "pregunta": "¿En qué planeta vivimos nosotros?",
+        "imagen": "planeta_tierra",
+        "opciones": [
+            {"tipo": "planeta_tierra", "nombre": "Planeta Tierra"},
+            {"tipo": "planeta_malo", "nombre": "Planeta Malo"},
+            {"tipo": "planeta_luna", "nombre": "Planeta Luna"}
+        ],
+        "correcta": 0,
+        "explicacion_correcta": "¡Muy bien! Vivimos en el Planeta Tierra.",
+        "explicacion_incorrecta": "¡Casi! Nuestro hermoso hogar se llama Planeta Tierra."
+    },
+    {
+        "pregunta": "¿Qué usan los astronautas para viajar al espacio?",
+        "imagen": "nave",
+        "opciones": [
+            {"tipo": "nave", "nombre": "Nave"},
+            {"tipo": "barco", "nombre": "Barco"},
+            {"tipo": "auto", "nombre": "Auto"}
+        ],
+        "correcta": 0,
+        "explicacion_correcta": "¡Correcto! Los astronautas viajan en naves super rápidas.",
+        "explicacion_incorrecta": "¡Uy, cerquita! Para ir al espacio los astronautas usan naves."
+    },
+    {
+        "pregunta": "¿Qué astro brillante vemos en el cielo de noche?",
+        "imagen": "luna",
+        "opciones": [
+            {"tipo": "sol", "nombre": "Sol"},
+            {"tipo": "luna", "nombre": "Luna"},
+            {"tipo": "nube", "nombre": "Nube"}
+        ],
+        "correcta": 1,
+        "explicacion_correcta": "¡Muy bien! La Luna brilla en el cielo cuando oscurece.",
+        "explicacion_incorrecta": "¡Sigue intentando! De noche, el astro que brilla es la Luna."
+    },
+    {
+        "pregunta": "¿Qué personaje viajó a la Luna?",
+        "imagen": "astronauta",
+        "opciones": [
+            {"tipo": "astronauta", "nombre": "Astronauta"},
+            {"tipo": "cavernicola", "nombre": "Cavernícola"},
+            {"tipo": "futbolista", "nombre": "Futbolista"}
+        ],
+        "correcta": 0,
+        "explicacion_correcta": "¡Correcto! Los astronautas son los viajeros del espacio.",
+        "explicacion_incorrecta": "¡Casi lo logras! Los que viajan al espacio son los astronautas."
+    },
+    {
+        "pregunta": "¿Qué son los puntos brillantes que vemos en el cielo?",
+        "imagen": "estrella",
+        "opciones": [
+            {"tipo": "estrella", "nombre": "Estrella"},
+            {"tipo": "arcoiris", "nombre": "Arco iris"},
+            {"tipo": "nube", "nombre": "Nube"}
+        ],
+        "correcta": 0,
+        "explicacion_correcta": "¡Correcto! Las estrellas son bolitas de luz muy lejanas.",
+        "explicacion_incorrecta": "¡Buena idea, pero no! Esos puntitos brillantes son las estrellas."
+    }
+]
