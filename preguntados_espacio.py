@@ -95,7 +95,11 @@ def cargar_fuentes():
     except:
         fuentes_personalizadas["pregunta"] = pygame.font.SysFont("Arial", 48, bold=True)
     try:
-        fuentes_personalizadas["opcion"] = pygame.font.Font(os.path.join(ruta_fuentes, "dacomment", "Dacomment.ttf"), 28)
+        fuente_opt = pygame.font.Font(os.path.join(ruta_fuentes, "dacomment", "Dacomment.ttf"), 28)
+        # Verificar que la fuente soporte caracteres acentuados
+        if fuente_opt.render("Ó", True, (0, 0, 0)).get_width() < 10:
+            fuente_opt = pygame.font.SysFont("Comic Sans MS", 24)
+        fuentes_personalizadas["opcion"] = fuente_opt
     except:
         pass
     try:
@@ -258,7 +262,11 @@ def cargar_imagenes():
         pass
     try:
         logo_nacional = pygame.image.load(os.path.join(carpeta_imagenes, "logo_nacional.png"))
-        logo_nacional = pygame.transform.scale(logo_nacional, (120, 120))
+        orig_w, orig_h = logo_nacional.get_size()
+        proporcion = min(120 / orig_w, 120 / orig_h)
+        nuevo_w = max(1, int(orig_w * proporcion))
+        nuevo_h = max(1, int(orig_h * proporcion))
+        logo_nacional = escalar_imagen_seguro(logo_nacional, nuevo_w, nuevo_h)
     except:
         logo_nacional = None
     try:
@@ -297,17 +305,17 @@ def cargar_imagenes():
     except:
         pass
     try:
-        imagenes["orbita"] = pygame.image.load(os.path.join(carpeta_imagenes, "orbita.png")).convert_alpha()
+        imagenes["orbita"] = pygame.image.load(os.path.join(carpeta_imagenes, "orbita.png"))
         imagenes["orbita"] = pygame.transform.scale(imagenes["orbita"], (420, 420))
     except:
         pass
     try:
-        imagenes["autopista"] = pygame.image.load(os.path.join(carpeta_imagenes, "autopista.png")).convert_alpha()
+        imagenes["autopista"] = pygame.image.load(os.path.join(carpeta_imagenes, "autopista.png"))
         imagenes["autopista"] = pygame.transform.scale(imagenes["autopista"], (420, 420))
     except:
         pass
     try:
-        imagenes["tobogan"] = pygame.image.load(os.path.join(carpeta_imagenes, "tobogan.png")).convert_alpha()
+        imagenes["tobogan"] = pygame.image.load(os.path.join(carpeta_imagenes, "tobogan.png"))
         imagenes["tobogan"] = pygame.transform.scale(imagenes["tobogan"], (420, 420))
     except:
         pass
@@ -1106,6 +1114,20 @@ def dibujar_ciudad(x, y):
     pygame.draw.rect(pantalla, NARANJA, (x+20, y+20, 5, 5))
     pygame.draw.rect(pantalla, (60, 60, 80), (x-30, y+40, 60, 10))
 
+def dibujar_satelite(x, y, radio):
+    pygame.draw.circle(pantalla, GRIS_CLARO, (x, y), radio)
+    pygame.draw.rect(pantalla, GRIS, (x - radio - 10, y - 3, radio * 2 + 20, 6))
+    pygame.draw.circle(pantalla, CELESTE, (x - 8, y - 3), 4)
+    pygame.draw.circle(pantalla, CELESTE, (x + 6, y + 2), 3)
+    pygame.draw.line(pantalla, GRIS_CLARO, (x + radio, y), (x + radio + 20, y - 20), 3)
+    pygame.draw.polygon(pantalla, (220, 220, 80), [(x + radio + 20, y - 20), (x + radio + 10, y - 18), (x + radio + 20, y - 28)])
+
+def escalar_imagen_seguro(superficie, nuevo_w, nuevo_h):
+    try:
+        return pygame.transform.smoothscale(superficie, (nuevo_w, nuevo_h))
+    except ValueError:
+        return pygame.transform.scale(superficie, (nuevo_w, nuevo_h))
+
 def dibujar_opcion(tipo, x, y, radio):
     if tipo in imagenes:
         img_original = imagenes[tipo]
@@ -1118,8 +1140,7 @@ def dibujar_opcion(tipo, x, y, radio):
             proporcion = min(max_size / orig_w, max_size / orig_h)
             nuevo_w = max(1, int(orig_w * proporcion))
             nuevo_h = max(1, int(orig_h * proporcion))
-            
-            img_escalada = pygame.transform.smoothscale(img_original, (nuevo_w, nuevo_h))
+            img_escalada = escalar_imagen_seguro(img_original, nuevo_w, nuevo_h)
             imagenes_escaladas[cache_key] = img_escalada
             
         img = imagenes_escaladas[cache_key]
@@ -1167,6 +1188,8 @@ def dibujar_opcion(tipo, x, y, radio):
         dibujar_ciudad(x, y)
     elif tipo == "planetas":
         dibujar_planetas(x, y)
+    elif tipo == "satelite":
+        dibujar_satelite(x, y, radio)
 
 def dibujar_imagen(tipo, x, y):
     radio = int(ALTO * 0.20)
@@ -1333,10 +1356,6 @@ def pantalla_inicio():
         
         boton_jugar.dibujar(pantalla)
 
-        if logo_nacional:
-            logo_rect = logo_nacional.get_rect(center=(ANCHO//2, ALTO - 90))
-            pantalla.blit(logo_nacional, logo_rect)
-
         fuente_firma = fuentes_personalizadas.get("firma", pygame.font.SysFont("Comic Sans MS", 18))
         y_base = ALTO - 15
 
@@ -1352,8 +1371,15 @@ def pantalla_inicio():
             pantalla.blit(sombra, (rect.x + 1, rect.y + 1))
             pantalla.blit(superficie, rect)
 
-        renderizar_con_sombra("Desarrollo de Software", fuente_firma, 15, y_base, "left")
-        renderizar_con_sombra("EL Nacional, La Carlota, Cba.", fuente_firma, ANCHO // 2, y_base, "center")
+        texto_izq = fuente_firma.render("Desarrollo de Software", True, BLANCO)
+        rect_izq = texto_izq.get_rect(bottomleft=(15, y_base))
+        pantalla.blit(fuente_firma.render("Desarrollo de Software", True, NEGRO), (rect_izq.x + 1, rect_izq.y + 1))
+        pantalla.blit(texto_izq, rect_izq)
+
+        if logo_nacional:
+            logo_rect = logo_nacional.get_rect(midbottom=(ANCHO // 2, y_base + 2))
+            pantalla.blit(logo_nacional, logo_rect)
+
         renderizar_con_sombra("By Santi Martino", fuente_firma, ANCHO - 15, y_base, "right")
         
         for evento in pygame.event.get():
@@ -1445,7 +1471,7 @@ def pantalla_juego():
                         color = COLOR_BOTON_INCORRECTO
                     else:
                         color = (100, 100, 100)
-                    boton = Boton(x, y, tamano_imagen, tamano_imagen + 20, opcion["nombre"], color)
+                    boton = Boton(x, y, tamano_imagen, tamano_imagen, opcion["nombre"], color)
                     boton.tipo_imagen = opcion["tipo"]
                     botones.append(boton)
                     boton.dibujar(pantalla)
