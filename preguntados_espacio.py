@@ -1191,7 +1191,7 @@ def dibujar_opcion(tipo, x, y, radio):
         dibujar_satelite(x, y, radio)
 
 def dibujar_imagen(tipo, x, y):
-    radio = int(ALTO * 0.20)
+    radio = int(ALTO * 0.16)
 
     if tipo in ("cohete", "nave") and marcianito_frames_pil:
         total_ms = len(marcianito_frames_pil) * MARCIONITO_DURACION_FRAME
@@ -1430,8 +1430,8 @@ def pantalla_juego():
                 if pregunta_con_signos in sonidos_preguntas:
                     sonidos_preguntas[pregunta_con_signos].play()
             
-            dibujar_imagen(pregunta["imagen"], ANCHO // 2, int(ALTO * 0.50))
-            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, ANCHO // 2, int(ALTO * 0.18), int(ANCHO * 0.7))
+            dibujar_imagen(pregunta["imagen"], ANCHO // 2, int(ALTO * 0.40))
+            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, ANCHO // 2, int(ALTO * 0.12), int(ANCHO * 0.8))
             
             if opciones_actuales is None:
                 opciones_originales = pregunta["opciones"]
@@ -1455,7 +1455,7 @@ def pantalla_juego():
             if not mostrar_resultado:
                 for i, opcion in enumerate(opciones):
                     x = padding + i * (tamano_imagen + gap)
-                    y = ALTO - tamano_imagen - 100
+                    y = ALTO - tamano_imagen - 60
                     boton = Boton(x, y, tamano_imagen, tamano_imagen, opcion["nombre"], COLOR_BOTON)
                     boton.tipo_imagen = opcion["tipo"]
                     botones.append(boton)
@@ -1463,7 +1463,7 @@ def pantalla_juego():
             else:
                 for i, opcion in enumerate(opciones):
                     x = padding + i * (tamano_imagen + gap)
-                    y = ALTO - tamano_imagen - 100
+                    y = ALTO - tamano_imagen - 60
                     if i == indice_correcto:
                         color = COLOR_BOTON_CORRECTO
                     elif respuestas.get(pregunta_actual) == i and not resultado_correcto:
@@ -1483,14 +1483,14 @@ def pantalla_juego():
                 linea1 = " ".join(palabras[:mitad])
                 linea2 = " ".join(palabras[mitad:])
 
-                for i, (linea, y_pos) in enumerate([(linea1, int(ALTO * 0.36)), (linea2, int(ALTO * 0.36) + 40)]):
+                for i, (linea, y_pos) in enumerate([(linea1, int(ALTO * 0.55)), (linea2, int(ALTO * 0.55) + 35)]):
                     for offset in range(3, 0, -1):
                         for dx, dy in [(-offset, -offset), (offset, -offset), (-offset, offset), (offset, offset)]:
                             pantalla.blit(fuente_explicacion.render(linea, True, NEGRO), (ANCHO//2 + dx - fuente_explicacion.size(linea)[0]//2, y_pos + dy))
                     pantalla.blit(fuente_explicacion.render(linea, True, BLANCO), (ANCHO//2 - fuente_explicacion.size(linea)[0]//2, y_pos))
 
                 if boton_continuar is None:
-                    boton_continuar = Boton(ANCHO//2 - 100, ALTO - 80, 200, 50, "Continuar", BLANCO)
+                    boton_continuar = Boton(ANCHO//2 - 100, ALTO - 70, 200, 50, "Continuar", BLANCO)
                 boton_continuar.dibujar(pantalla)
             
             progreso = fuente_opcion.render(f"Pregunta {pregunta_actual + 1}/{len(preguntas)}", True, (150, 150, 150))
