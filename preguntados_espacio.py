@@ -535,7 +535,7 @@ ANCHO = 1366
 ALTO = 768
 os.environ['SDL_VIDEO_CENTERED'] = '1'
 
-# FULLSCREEN fuerza la resolucion nativa de 1366x768 sin escalar.
+# Pantalla completa a 1366x768 sin escalar.
 flags = pygame.FULLSCREEN
 pantalla = pygame.display.set_mode((ANCHO, ALTO), flags)
 pygame.display.set_caption("PREGUNTADOS KIDS - Una super aventura espacial!")
@@ -1430,8 +1430,8 @@ def pantalla_juego():
                 if pregunta_con_signos in sonidos_preguntas:
                     sonidos_preguntas[pregunta_con_signos].play()
             
-            dibujar_imagen(pregunta["imagen"], int(ANCHO * 0.75), int(ALTO * 0.25))
-            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, int(ANCHO * 0.35), int(ALTO * 0.25), int(ANCHO * 0.5))
+            dibujar_imagen(pregunta["imagen"], ANCHO // 2, int(ALTO * 0.50))
+            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, ANCHO // 2, int(ALTO * 0.18), int(ANCHO * 0.7))
             
             if opciones_actuales is None:
                 opciones_originales = pregunta["opciones"]
@@ -1483,7 +1483,7 @@ def pantalla_juego():
                 linea1 = " ".join(palabras[:mitad])
                 linea2 = " ".join(palabras[mitad:])
 
-                for i, (linea, y_pos) in enumerate([(linea1, int(ALTO * 0.43)), (linea2, int(ALTO * 0.43) + 40)]):
+                for i, (linea, y_pos) in enumerate([(linea1, int(ALTO * 0.36)), (linea2, int(ALTO * 0.36) + 40)]):
                     for offset in range(3, 0, -1):
                         for dx, dy in [(-offset, -offset), (offset, -offset), (-offset, offset), (offset, offset)]:
                             pantalla.blit(fuente_explicacion.render(linea, True, NEGRO), (ANCHO//2 + dx - fuente_explicacion.size(linea)[0]//2, y_pos + dy))
