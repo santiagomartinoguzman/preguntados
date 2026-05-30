@@ -535,9 +535,8 @@ ANCHO = 1366
 ALTO = 768
 os.environ['SDL_VIDEO_CENTERED'] = '1'
 
-# FULLSCREEN | SCALED escala el canvas de 1366x768 a la resolucion nativa del monitor.
-# SCALED evita que Escape deshaga el fullscreen y deja pasar el evento KEYDOWN.
-flags = pygame.FULLSCREEN | pygame.SCALED
+# FULLSCREEN fuerza la resolucion nativa de 1366x768 sin escalar.
+flags = pygame.FULLSCREEN
 pantalla = pygame.display.set_mode((ANCHO, ALTO), flags)
 pygame.display.set_caption("PREGUNTADOS KIDS - Una super aventura espacial!")
 reloj = pygame.time.Clock()
