@@ -535,10 +535,25 @@ ANCHO = 1366
 ALTO = 768
 os.environ['SDL_VIDEO_CENTERED'] = '1'
 
-# Pantalla completa a 1366x768 sin escalar.
+# Obtener resolucion nativa
+info = pygame.display.Info()
+PANTALLA_ANCHO = info.current_w
+PANTALLA_ALTO = info.current_h
+
+OFFSET_X = max(0, (PANTALLA_ANCHO - ANCHO) // 2)
+OFFSET_Y = max(0, (PANTALLA_ALTO - ALTO) // 2)
+
+# Pantalla completa a resolucion nativa
 flags = pygame.FULLSCREEN
-pantalla = pygame.display.set_mode((ANCHO, ALTO), flags)
+ventana = pygame.display.set_mode((PANTALLA_ANCHO, PANTALLA_ALTO), flags)
 pygame.display.set_caption("PREGUNTADOS KIDS - Una super aventura espacial!")
+
+# Canvas interno de 1366x768 donde se dibuja todo
+pantalla = pygame.Surface((ANCHO, ALTO))
+
+def obtener_pos_mouse():
+    mx, my = pygame.mouse.get_pos()
+    return (mx - OFFSET_X, my - OFFSET_Y)
 reloj = pygame.time.Clock()
 
 def crear_sonido_feliz():
@@ -723,7 +738,7 @@ class Boton:
         self.tipo_imagen = None
 
     def dibujar(self, superficie):
-        pos = pygame.mouse.get_pos()
+        pos = obtener_pos_mouse()
         if self.rect.collidepoint(pos):
             pygame.draw.rect(superficie, self.color_hover, self.rect, border_radius=20)
         else:
@@ -755,7 +770,7 @@ class Boton:
             superficie.blit(texto_surface, texto_rect)
 
     def clickeado(self):
-        return self.rect.collidepoint(pygame.mouse.get_pos())
+        return self.rect.collidepoint(obtener_pos_mouse())
 
 def dibujar_fondo_menu():
     pantalla.fill(NEGRO)
@@ -1391,6 +1406,8 @@ def pantalla_inicio():
                 if boton_jugar.clickeado():
                     return "jugar"
         
+        ventana.fill(NEGRO)
+        ventana.blit(pantalla, (OFFSET_X, OFFSET_Y))
         pygame.display.flip()
         reloj.tick(60)
 
@@ -1536,6 +1553,8 @@ def pantalla_juego():
         else:
             return True, puntaje
         
+        ventana.fill(NEGRO)
+        ventana.blit(pantalla, (OFFSET_X, OFFSET_Y))
         pygame.display.flip()
         reloj.tick(60)
 
@@ -1603,6 +1622,8 @@ def pantalla_game_over(puntaje):
                         sonidos_preguntas[mensaje].stop()
                     return True
         
+        ventana.fill(NEGRO)
+        ventana.blit(pantalla, (OFFSET_X, OFFSET_Y))
         pygame.display.flip()
         reloj.tick(30)
 
