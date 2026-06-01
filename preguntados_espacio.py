@@ -18,9 +18,12 @@ except ImportError:
 pygame.init()
 pygame.mixer.init(frequency=44100, size=-16, channels=1, buffer=512)
 
-ruta_script = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, 'frozen', False):
+    ruta_script = sys._MEIPASS
+else:
+    ruta_script = os.path.dirname(os.path.abspath(__file__))
 
-carpeta_sonidos = "sonidos_cache"
+carpeta_sonidos = os.path.join(ruta_script, "sonidos_cache")
 if not os.path.exists(carpeta_sonidos):
     os.makedirs(carpeta_sonidos)
 
@@ -71,8 +74,8 @@ def cargar_y_pregenerar_voces(preguntas):
         except Exception as e:
             print(f"No se pudo cargar audio para: {texto[:30]}... ({e})")
 
-carpeta_imagenes = "imagenes"
-carpeta_fuentes = "fuentes"
+carpeta_imagenes = os.path.join(ruta_script, "imagenes")
+carpeta_fuentes = os.path.join(ruta_script, "fuentes")
 
 imagenes = {}
 imagenes_escaladas = {}
@@ -715,9 +718,11 @@ fuente_mensaje = pygame.font.SysFont("Comic Sans MS", 26)
 
 def cargar_preguntas():
     try:
-        # Asegurar que se cargue desde el mismo directorio donde está el script
-        ruta_script = os.path.dirname(os.path.abspath(__file__))
-        ruta_json = os.path.join(ruta_script, "preguntas.json")
+        if getattr(sys, 'frozen', False):
+            ruta_base = sys._MEIPASS
+        else:
+            ruta_base = os.path.dirname(os.path.abspath(__file__))
+        ruta_json = os.path.join(ruta_base, "preguntas.json")
         with open(ruta_json, "r", encoding="utf-8") as file:
             return json.load(file)
     except Exception as e:
