@@ -1,84 +1,15 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 import pygame
 import random
 import math
-import json
-import sys
-import os
-import hashlib
-import asyncio
-
-try:
-    import edge_tts
-    TTS_DISPONIBLE = True
-except ImportError:
-    TTS_DISPONIBLE = False
-    print("Aviso: Para escuchar las voces, necesitas instalar edge-tts -> pip install edge-tts")
 
 pygame.init()
 pygame.mixer.init(frequency=44100, size=-16, channels=1, buffer=512)
 
-carpeta_sonidos = "sonidos_cache"
-if not os.path.exists(carpeta_sonidos):
-    os.makedirs(carpeta_sonidos)
-
-sonidos_preguntas = {}
-
-async def generar_audio(texto, archivo_mp3):
-    # Usamos la voz argentina masculina "Tomas" y le subimos un poco el tono (pitch) para que suene más a niño
-    if TTS_DISPONIBLE:
-        comunicar = edge_tts.Communicate(texto, "es-AR-TomasNeural", rate="+5%", pitch="+25Hz")
-        await comunicar.save(archivo_mp3)
-
-def cargar_y_pregenerar_voces(preguntas):
-    if not TTS_DISPONIBLE:
-        return
-    print("Verificando caché de voces (con edge-tts)...")
-    
-    # Creamos un loop asíncrono para generar los archivos necesarios
-    try:
-        loop = asyncio.get_event_loop()
-    except RuntimeError:
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        
-    tareas = []
-    textos_a_generar = set()
-    
-    for p in preguntas:
-        textos_a_generar.add(p["pregunta"])
-        if "explicacion_correcta" in p:
-            textos_a_generar.add(p["explicacion_correcta"])
-        if "explicacion_incorrecta" in p:
-            textos_a_generar.add(p["explicacion_incorrecta"])
-    
-    textos_a_generar.add("¡Eres un experto del espacio! 🌟")
-    textos_a_generar.add("¡Muy bien! ¡Sigue aprendiendo! 🚀")
-    textos_a_generar.add("¡Sigue intentando! ¡Tú puedes! 💪")
-    
-    for texto in textos_a_generar:
-        hash_texto = hashlib.md5(texto.encode('utf-8')).hexdigest()
-        archivo_mp3 = os.path.join(carpeta_sonidos, f"pregunta_{hash_texto}.mp3")
-        
-        if not os.path.exists(archivo_mp3):
-            tareas.append(generar_audio(texto, archivo_mp3))
-            
-    if tareas:
-        loop.run_until_complete(asyncio.gather(*tareas))
-        
-    for texto in textos_a_generar:
-        hash_texto = hashlib.md5(texto.encode('utf-8')).hexdigest()
-        archivo_mp3 = os.path.join(carpeta_sonidos, f"pregunta_{hash_texto}.mp3")
-        try:
-            sonidos_preguntas[texto] = pygame.mixer.Sound(archivo_mp3)
-        except Exception as e:
-            print(f"Error cargando audio {archivo_mp3}: {e}")
-
-carpeta_imagenes = "imagenes"
-carpeta_fuentes = "fuentes"
+carpeta_imagenes = r"C:\Users\jeremiasgusman710\Desktop\preguntados\imagenes"
+carpeta_fuentes = r"C:\Users\jeremiasgusman710\Downloads"
 
 imagenes = {}
-imagenes_escaladas = {}
 imagen_fondo = None
 imagen_fondo_juego = None
 imagen_fondo_preguntas = None
@@ -236,22 +167,9 @@ def cargar_imagenes():
 
 cargar_imagenes()
 
-<<<<<<< HEAD
 ANCHO = 1280
 ALTO = 720
 pantalla = pygame.display.set_mode((ANCHO, ALTO))
-=======
-# Usamos la resolución típica de una laptop de 14 pulgadas (1366x768)
-ANCHO = 1366
-ALTO = 768
-os.environ['SDL_VIDEO_CENTERED'] = '1'
-
-# NO_FRAME y SCALED hace que parezca pantalla completa pero sin adueñarse de los monitores ni parpadear.
-# Para agregar los botones nativos (X y -), usamos pygame.RESIZABLE junto con WINDOWMAXIMIZED.
-# En Pygame CE (la versión que tienes instalada), WINDOWMAXIMIZED asegura que la ventana tome todo el espacio de la barra de tareas hacia arriba.
-flags = pygame.RESIZABLE | pygame.SCALED | getattr(pygame, 'WINDOWMAXIMIZED', 0)
-pantalla = pygame.display.set_mode((ANCHO, ALTO), flags)
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
 pygame.display.set_caption("PREGUNTADOS KIDS - Una super aventura espacial!")
 reloj = pygame.time.Clock()
 
@@ -412,19 +330,74 @@ fuente_opcion = fuentes_personalizadas.get("opcion", pygame.font.SysFont("Comic 
 fuente_puntaje = pygame.font.SysFont("Comic Sans MS", 28)
 fuente_mensaje = pygame.font.SysFont("Comic Sans MS", 26)
 
-def cargar_preguntas():
-    try:
-        # Asegurar que se cargue desde el mismo directorio donde está el script
-        ruta_script = os.path.dirname(os.path.abspath(__file__))
-        ruta_json = os.path.join(ruta_script, "preguntas.json")
-        with open(ruta_json, "r", encoding="utf-8") as file:
-            return json.load(file)
-    except Exception as e:
-        print(f"Error cargando preguntas.json: {e}")
-        return []
-
-preguntas = cargar_preguntas()
-cargar_y_pregenerar_voces(preguntas)
+preguntas = [
+    {
+        "pregunta": "┬┐Cu├íl es el astro m├ís grande que brilla de d├¡a?",
+        "imagen": "sol",
+        "opciones": [
+            {"tipo": "bola_fuego", "nombre": "Bola de Fuego"},
+            {"tipo": "sol", "nombre": "Sol"},
+            {"tipo": "nube", "nombre": "Nube"}
+        ],
+        "correcta": 1,
+        "explicacion": "┬íExacto! El Sol es la estrella que nos da luz y calor durante el d├¡a!"
+    },
+    {
+        "pregunta": "┬┐En qu├® planeta vivimos nosotros?",
+        "imagen": "planeta_tierra",
+        "opciones": [
+            {"tipo": "planeta_tierra", "nombre": "Planeta Tierra"},
+            {"tipo": "planeta_malo", "nombre": "Planeta Malo"},
+            {"tipo": "planeta_luna", "nombre": "Planeta Luna"}
+        ],
+        "correcta": 0,
+        "explicacion": "┬íMuy bien! Vivimos en el Planeta Tierra."
+    },
+    {
+        "pregunta": "┬┐Qu├® usan los astronautas para viajar al espacio?",
+        "imagen": "nave",
+        "opciones": [
+            {"tipo": "nave", "nombre": "Nave"},
+            {"tipo": "barco", "nombre": "Barco"},
+            {"tipo": "auto", "nombre": "Auto"}
+        ],
+        "correcta": 1,
+        "explicacion": "┬íCorrecto! Los astronautas viajan en cohetes super r├ípidos."
+    },
+    {
+        "pregunta": "┬┐Qu├® astro brillante vemos en el cielo de noche?",
+        "imagen": "nube",
+        "opciones": [
+            {"tipo": "sol", "nombre": "Sol"},
+            {"tipo": "luna", "nombre": "Luna"},
+            {"tipo": "nube", "nombre": "Nube"}
+        ],
+        "correcta": 1,
+        "explicacion": "┬íMuy bien! La Luna brilla en el cielo cuando oscurece."
+    },
+    {
+        "pregunta": "┬┐Qu├® personaje viaj├│ a la Luna?",
+        "imagen": "astronauta",
+        "opciones": [
+            {"tipo": "astronauta", "nombre": "Astronauta"},
+            {"tipo": "cavernicola", "nombre": "Cavern├¡cola"},
+            {"tipo": "futbolista", "nombre": "Futbolista"}
+        ],
+        "correcta": 0,
+        "explicacion": "┬íCorrecto! Los astronautas son los ├║nicos que han viajado a la Luna."
+    },
+    {
+        "pregunta": "┬┐Qu├® son los puntos brillantes que vemos en el cielo?",
+        "imagen": "estrella",
+        "opciones": [
+            {"tipo": "estrella", "nombre": "Estrella"},
+            {"tipo": "arcoiris", "nombre": "Arco iris"},
+            {"tipo": "nube", "nombre": "Nube"}
+        ],
+        "correcta": 0,
+        "explicacion": "┬íCorrecto! Las estrellas son bolitas de luz muy lejos en el espacio."
+    }
+]
 
 class Boton:
     def __init__(self, x, y, ancho, alto, texto, color):
@@ -444,33 +417,9 @@ class Boton:
             pygame.draw.rect(superficie, self.color, self.rect, border_radius=20)
         
         if self.tipo_imagen:
-            # Dibujar imagen
             centro_x = self.rect.centerx
-<<<<<<< HEAD
             centro_y = self.rect.centery
             dibujar_opcion(self.tipo_imagen, centro_x, centro_y, 130)
-=======
-            centro_y_img = self.rect.y + int(self.rect.height * 0.40)
-            radio_img = int(self.rect.height * 0.35)
-            
-            dibujar_opcion(self.tipo_imagen, centro_x, centro_y_img, radio_img)
-            
-            # Dibujar el texto debajo de la imagen
-            texto_surface = fuente_opcion.render(self.texto, True, BLANCO)
-            texto_borde = fuente_opcion.render(self.texto, True, NEGRO)
-            
-            y_texto = self.rect.y + int(self.rect.height * 0.85)
-            texto_rect = texto_surface.get_rect(center=(centro_x, y_texto))
-            
-            # Borde del texto
-            for offset in range(3, 0, -1):
-                superficie.blit(texto_borde, (texto_rect.x - offset, texto_rect.y - offset))
-                superficie.blit(texto_borde, (texto_rect.x + offset, texto_rect.y - offset))
-                superficie.blit(texto_borde, (texto_rect.x - offset, texto_rect.y + offset))
-                superficie.blit(texto_borde, (texto_rect.x + offset, texto_rect.y + offset))
-            
-            superficie.blit(texto_surface, texto_rect)
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
         else:
             texto_surface = fuente_opcion.render(self.texto, True, NEGRO)
             texto_rect = texto_surface.get_rect(center=self.rect.center)
@@ -480,18 +429,18 @@ class Boton:
         return self.rect.collidepoint(pygame.mouse.get_pos())
 
 def dibujar_fondo_menu():
-    pantalla.fill(NEGRO)
     if imagen_fondo:
         x_offset = -(imagen_fondo.get_width() - ANCHO) // 2
         y_offset = -(imagen_fondo.get_height() - ALTO) // 2
         pantalla.blit(imagen_fondo, (x_offset, y_offset))
 
 def dibujar_fondo_juego():
-    pantalla.fill(NEGRO)
     if imagen_fondo_preguntas:
         pantalla.blit(imagen_fondo_preguntas, (0, 0))
     elif imagen_fondo_juego:
         pantalla.blit(imagen_fondo_juego, (0, 0))
+    else:
+        pantalla.fill(NEGRO)
 
 def dibujar_nebula(x, y, radio, color):
     for i in range(5):
@@ -611,21 +560,7 @@ def dibujar_ciudad(x, y):
 
 def dibujar_opcion(tipo, x, y, radio):
     if tipo in imagenes:
-        img_original = imagenes[tipo]
-        
-        max_size = radio * 2
-        cache_key = (tipo, max_size)
-        
-        if cache_key not in imagenes_escaladas:
-            orig_w, orig_h = img_original.get_size()
-            proporcion = min(max_size / orig_w, max_size / orig_h)
-            nuevo_w = max(1, int(orig_w * proporcion))
-            nuevo_h = max(1, int(orig_h * proporcion))
-            
-            img_escalada = pygame.transform.smoothscale(img_original, (nuevo_w, nuevo_h))
-            imagenes_escaladas[cache_key] = img_escalada
-            
-        img = imagenes_escaladas[cache_key]
+        img = imagenes[tipo]
         rect = img.get_rect(center=(x, y))
         pantalla.blit(img, rect)
         return
@@ -672,7 +607,6 @@ def dibujar_opcion(tipo, x, y, radio):
         dibujar_planetas(x, y)
 
 def dibujar_imagen(tipo, x, y):
-<<<<<<< HEAD
     dibujar_opcion(tipo, x, y, 140)
 
 def dibujar_corazones(vidas):
@@ -685,20 +619,13 @@ def dibujar_corazones(vidas):
 
 def pantalla_inicio():
     ejecutando = True
-    boton_jugar = Boton(540, 580, 220, 70, "¡JUGAR!", COLOR_BOTON)
-=======
-    dibujar_opcion(tipo, x, y, int(ALTO * 0.20))
-
-def pantalla_inicio():
-    ejecutando = True
-    boton_jugar = Boton(ANCHO//2 - 100, ALTO - 150, 200, 60, "¡JUGAR!", COLOR_BOTON)
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
+    boton_jugar = Boton(540, 580, 220, 70, "┬íJUGAR!", COLOR_BOTON)
     
     while ejecutando:
         dibujar_fondo_menu()
         
         fuente_subtitulo = fuentes_personalizadas.get("subtitulo_titulo", pygame.font.SysFont("Arial", 30))
-        subtitulo_texto = "¡Una Aventura Espacial!"
+        subtitulo_texto = "┬íUna Aventura Espacial!"
         subtitulo_borde_negro = fuente_subtitulo.render(subtitulo_texto, True, NEGRO)
         subtitulo = fuente_subtitulo.render(subtitulo_texto, True, AZUL)
         subtitulo_rect = subtitulo.get_rect(center=(ANCHO//2, 80))
@@ -724,14 +651,16 @@ def pantalla_inicio():
         titulo_rect = titulo.get_rect(center=(ANCHO//2, 170))
         pantalla.blit(titulo, titulo_rect)
         
+        
+        
         boton_jugar.dibujar(pantalla)
         
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
-                return "salir"
+                return False
             if evento.type == pygame.MOUSEBUTTONDOWN:
                 if boton_jugar.clickeado():
-                    return "jugar"
+                    return True
         
         pygame.display.flip()
         reloj.tick(60)
@@ -741,8 +670,8 @@ def pantalla_juego():
     random.shuffle(preguntas_mezcladas)
     
     pregunta_actual = 0
-    pregunta_anterior = -1
     puntaje = 0
+    vidas = 3
     respuestas = {}
     mostrar_resultado = False
     resultado_correcto = False
@@ -753,32 +682,19 @@ def pantalla_juego():
     while True:
         dibujar_fondo_juego()
         
-<<<<<<< HEAD
         dibujar_corazones(vidas)
 
-=======
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
         puntaje_text = fuente_puntaje.render(f"Puntaje: {puntaje}", True, AMARILLO)
         pantalla.blit(puntaje_text, (ANCHO - 200, 30))
         
         if pregunta_actual < len(preguntas_mezcladas):
             pregunta = preguntas_mezcladas[pregunta_actual]
             
-            pregunta_con_signos = pregunta["pregunta"]
+            pregunta_con_signos = "┬┐" + pregunta["pregunta"] + "?"
             
-<<<<<<< HEAD
             dibujar_imagen(pregunta["imagen"], ANCHO - 150, 250)
 
             renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, 450, 250, 600)
-=======
-            if pregunta_actual != pregunta_anterior:
-                pregunta_anterior = pregunta_actual
-                if pregunta_con_signos in sonidos_preguntas:
-                    sonidos_preguntas[pregunta_con_signos].play()
-            
-            dibujar_imagen(pregunta["imagen"], int(ANCHO * 0.75), int(ALTO * 0.25))
-            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, int(ANCHO * 0.35), int(ALTO * 0.25), int(ANCHO * 0.5))
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
             
             if opciones_actuales is None:
                 opciones_originales = pregunta["opciones"]
@@ -794,7 +710,6 @@ def pantalla_juego():
             
             opciones = opciones_actuales
             botones = []
-<<<<<<< HEAD
 
             gap = 20
             tamano_imagen = int((ANCHO - 80) / 3)
@@ -806,29 +721,13 @@ def pantalla_juego():
                     x = padding + i * (tamano_imagen + gap)
                     y = y_opciones
                     boton = Boton(x, y, tamano_imagen, tamano_imagen + 20, opcion["nombre"], COLOR_BOTON)
-=======
-            
-            tamano_imagen = 220
-            gap = 50
-            padding = (ANCHO - (tamano_imagen * 3 + gap * 2)) // 2
-            
-            if not mostrar_resultado:
-                for i, opcion in enumerate(opciones):
-                    x = padding + i * (tamano_imagen + gap)
-                    y = ALTO - tamano_imagen - 100
-                    boton = Boton(x, y, tamano_imagen, tamano_imagen, opcion["nombre"], COLOR_BOTON)
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
                     boton.tipo_imagen = opcion["tipo"]
                     botones.append(boton)
                     boton.dibujar(pantalla)
             else:
                 for i, opcion in enumerate(opciones):
                     x = padding + i * (tamano_imagen + gap)
-<<<<<<< HEAD
                     y = y_opciones
-=======
-                    y = ALTO - tamano_imagen - 100
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
                     if i == indice_correcto:
                         color = COLOR_BOTON_CORRECTO
                     elif respuestas.get(pregunta_actual) == i and not resultado_correcto:
@@ -840,60 +739,31 @@ def pantalla_juego():
                     botones.append(boton)
                     boton.dibujar(pantalla)
                 
-<<<<<<< HEAD
                 fuente_explicacion = pygame.font.Font("C:\\Users\\jeremiasgusman710\\Desktop\\preguntados\\fuentes\\coolvetica\\Coolvetica Rg.otf", 34)
                 texto_explicacion = pregunta["explicacion"]
-=======
-                try:
-                    fuente_explicacion = pygame.font.Font("fuentes/coolvetica/Coolvetica Rg.otf", 29)
-                except:
-                    fuente_explicacion = pygame.font.SysFont("Comic Sans MS", 29)
-                
-                texto_explicacion = pregunta.get("explicacion_correcta", "") if resultado_correcto else pregunta.get("explicacion_incorrecta", "")
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
                 palabras = texto_explicacion.split()
                 mitad = len(palabras) // 2
                 linea1 = " ".join(palabras[:mitad])
                 linea2 = " ".join(palabras[mitad:])
 
                 texto1_borde = fuente_explicacion.render(linea1, True, NEGRO)
-<<<<<<< HEAD
                 rect1_borde = texto1_borde.get_rect(center=(ANCHO//2, 420))
-=======
-                rect1_borde = texto1_borde.get_rect(center=(ANCHO//2, int(ALTO * 0.43)))
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
                 pantalla.blit(texto1_borde, rect1_borde)
 
                 texto1 = fuente_explicacion.render(linea1, True, BLANCO)
-<<<<<<< HEAD
                 rect1 = texto1.get_rect(center=(ANCHO//2, 420))
-=======
-                rect1 = texto1.get_rect(center=(ANCHO//2, int(ALTO * 0.43)))
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
                 pantalla.blit(texto1, rect1)
 
                 texto2_borde = fuente_explicacion.render(linea2, True, NEGRO)
-<<<<<<< HEAD
                 rect2_borde = texto2_borde.get_rect(center=(ANCHO//2, 465))
-=======
-                rect2_borde = texto2_borde.get_rect(center=(ANCHO//2, int(ALTO * 0.43) + 40))
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
                 pantalla.blit(texto2_borde, rect2_borde)
 
                 texto2 = fuente_explicacion.render(linea2, True, BLANCO)
-<<<<<<< HEAD
                 rect2 = texto2.get_rect(center=(ANCHO//2, 465))
-=======
-                rect2 = texto2.get_rect(center=(ANCHO//2, int(ALTO * 0.43) + 40))
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
                 pantalla.blit(texto2, rect2)
 
                 if boton_continuar is None:
-<<<<<<< HEAD
                     boton_continuar = Boton(540, 640, 220, 55, "Continuar", BLANCO)
-=======
-                    boton_continuar = Boton(ANCHO//2 - 100, ALTO - 80, 200, 50, "Continuar", BLANCO)
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
                 boton_continuar.dibujar(pantalla)
             
             progreso = fuente_opcion.render(f"Pregunta {pregunta_actual + 1}/{len(preguntas)}", True, (150, 150, 150))
@@ -906,24 +776,17 @@ def pantalla_juego():
                 if evento.type == pygame.MOUSEBUTTONDOWN and not mostrar_resultado:
                     for i, boton in enumerate(botones):
                         if boton.clickeado():
-                            if pregunta_con_signos in sonidos_preguntas:
-                                sonidos_preguntas[pregunta_con_signos].stop()
                             respuestas[pregunta_actual] = i
                             if i == indice_correcto:
                                 puntaje += 100
                                 resultado_correcto = True
+                            else:
+                                vidas -= 1
                             mostrar_resultado = True
-                            
-                            texto_explicacion_audio = pregunta.get("explicacion_correcta", "") if resultado_correcto else pregunta.get("explicacion_incorrecta", "")
-                            if texto_explicacion_audio in sonidos_preguntas:
-                                sonidos_preguntas[texto_explicacion_audio].play()
                             break
                 
                 if evento.type == pygame.MOUSEBUTTONDOWN and mostrar_resultado and boton_continuar:
                     if boton_continuar.clickeado():
-                        texto_explicacion_audio = pregunta.get("explicacion_correcta", "") if resultado_correcto else pregunta.get("explicacion_incorrecta", "")
-                        if texto_explicacion_audio in sonidos_preguntas:
-                            sonidos_preguntas[texto_explicacion_audio].stop()
                         pregunta_actual += 1
                         mostrar_resultado = False
                         resultado_correcto = False
@@ -931,7 +794,7 @@ def pantalla_juego():
                         opciones_actuales = None
                         indice_correcto = None
                         
-                        if pregunta_actual >= len(preguntas_mezcladas):
+                        if pregunta_actual >= len(preguntas_mezcladas) or vidas <= 0:
                             return True, puntaje
         else:
             return True, puntaje
@@ -941,27 +804,12 @@ def pantalla_juego():
 
 def pantalla_game_over(puntaje):
     ejecutando = True
-<<<<<<< HEAD
     boton_reiniciar = Boton(530, 500, 240, 70, "Jugar de nuevo", COLOR_BOTON)
 
-=======
-    boton_reiniciar = Boton(ANCHO//2 - 100, ALTO - 200, 200, 60, "Jugar de nuevo", COLOR_BOTON)
-    
-    if puntaje >= 500:
-        mensaje = "¡Eres un experto del espacio! 🌟"
-    elif puntaje >= 300:
-        mensaje = "¡Muy bien! ¡Sigue aprendiendo! 🚀"
-    else:
-        mensaje = "¡Sigue intentando! ¡Tú puedes! 💪"
-        
-    if mensaje in sonidos_preguntas:
-        sonidos_preguntas[mensaje].play()
-    
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
     while ejecutando:
         dibujar_fondo_juego()
 
-        titulo = fuente_titulo.render("¡Fin del juego!", True, AMARILLO)
+        titulo = fuente_titulo.render("┬íFin del juego!", True, AMARILLO)
         titulo_rect = titulo.get_rect(center=(ANCHO//2, 200))
         pantalla.blit(titulo, titulo_rect)
 
@@ -970,21 +818,14 @@ def pantalla_game_over(puntaje):
         pantalla.blit(puntaje_text, puntaje_rect)
 
         if puntaje >= 500:
-            mensaje_pantalla = "¡Eres un experto del espacio! 🌟"
+            mensaje = "┬íEres un experto del espacio! ­ƒîƒ"
         elif puntaje >= 300:
-            mensaje_pantalla = "¡Muy bien! ¡Sigue aprendiendo! 🚀"
+            mensaje = "┬íMuy bien! ┬íSigue aprendiendo! ­ƒÜÇ"
         else:
-<<<<<<< HEAD
-            mensaje = "¡Sigue intentando! ¡Tú puedes! 💪"
+            mensaje = "┬íSigue intentando! ┬íT├║ puedes! ­ƒÆ¬"
 
         mensaje_text = fuente_mensaje.render(mensaje, True, VERDE)
         mensaje_rect = mensaje_text.get_rect(center=(ANCHO//2, 420))
-=======
-            mensaje_pantalla = "¡Sigue intentando! ¡Tú puedes! 💪"
-        
-        mensaje_text = fuente_mensaje.render(mensaje_pantalla, True, VERDE)
-        mensaje_rect = mensaje_text.get_rect(center=(ANCHO//2, 330))
->>>>>>> 36941e6cb1e338edc76d2f7b6943596a9fde5eaa
         pantalla.blit(mensaje_text, mensaje_rect)
         
         boton_reiniciar.dibujar(pantalla)
@@ -994,25 +835,20 @@ def pantalla_game_over(puntaje):
                 return False
             if evento.type == pygame.MOUSEBUTTONDOWN:
                 if boton_reiniciar.clickeado():
-                    if mensaje in sonidos_preguntas:
-                        sonidos_preguntas[mensaje].stop()
                     return True
         
         pygame.display.flip()
-        reloj.tick(30)
+        reloj.tick(60)
 
 def main():
     while True:
-        opcion = pantalla_inicio()
-        if opcion == "salir" or opcion is False:
+        if not pantalla_inicio():
             break
-            
-        if opcion == "jugar" or opcion is True:
-            res_juego = pantalla_juego()
-            if not res_juego[0]:
-                break
-            if not pantalla_game_over(res_juego[1]):
-                break
+        
+        _, puntaje = pantalla_juego()
+        
+        if not pantalla_game_over(puntaje):
+            break
     
     pygame.quit()
 
