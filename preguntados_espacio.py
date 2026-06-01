@@ -6,8 +6,64 @@ import math
 pygame.init()
 pygame.mixer.init(frequency=44100, size=-16, channels=1, buffer=512)
 
-carpeta_imagenes = r"C:\Users\jeremiasgusman710\Desktop\preguntados\imagenes"
-carpeta_fuentes = r"C:\Users\jeremiasgusman710\Downloads"
+if getattr(sys, 'frozen', False):
+    ruta_script = sys._MEIPASS
+else:
+    ruta_script = os.path.dirname(os.path.abspath(__file__))
+
+carpeta_sonidos = os.path.join(ruta_script, "sonidos_cache")
+if not os.path.exists(carpeta_sonidos):
+    os.makedirs(carpeta_sonidos)
+
+sonidos_preguntas = {}
+
+async def generar_audio(texto, archivo_mp3):
+    # Usamos la voz argentina masculina "Tomas" y le subimos un poco el tono (pitch) para que suene más a niño
+    if TTS_DISPONIBLE:
+        comunicar = edge_tts.Communicate(texto, "es-AR-TomasNeural", rate="+5%", pitch="+25Hz")
+        await comunicar.save(archivo_mp3)
+
+def cargar_y_pregenerar_voces(preguntas):
+    print("Verificando caché de voces...")
+    
+    textos_a_generar = set()
+    
+    for p in preguntas:
+        textos_a_generar.add(p["pregunta"])
+        if "explicacion_correcta" in p:
+            textos_a_generar.add(p["explicacion_correcta"])
+        if "explicacion_incorrecta" in p:
+            textos_a_generar.add(p["explicacion_incorrecta"])
+    
+    textos_a_generar.add("¡Eres un experto del espacio! 🌟")
+    textos_a_generar.add("¡Muy bien! ¡Sigue aprendiendo! 🚀")
+    textos_a_generar.add("¡Sigue intentando! ¡Tú puedes! 💪")
+    textos_a_generar.add("¡GANASTE! FELICITACIONES!!!")
+    textos_a_generar.add("VUELVE A INTENTARLO!!!")
+    
+    if TTS_DISPONIBLE:
+        async def _generar_faltantes():
+            tareas = []
+            for texto in textos_a_generar:
+                hash_texto = hashlib.md5(texto.encode('utf-8')).hexdigest()
+                archivo_mp3 = os.path.join(carpeta_sonidos, f"pregunta_{hash_texto}.mp3")
+                if not os.path.exists(archivo_mp3):
+                    tareas.append(generar_audio(texto, archivo_mp3))
+            if tareas:
+                print(f"Generando {len(tareas)} audios con edge-tts...")
+                await asyncio.gather(*tareas)
+        asyncio.run(_generar_faltantes())
+        
+    for texto in textos_a_generar:
+        hash_texto = hashlib.md5(texto.encode('utf-8')).hexdigest()
+        archivo_mp3 = os.path.join(carpeta_sonidos, f"pregunta_{hash_texto}.mp3")
+        try:
+            sonidos_preguntas[texto] = pygame.mixer.Sound(archivo_mp3)
+        except Exception as e:
+            print(f"No se pudo cargar audio para: {texto[:30]}... ({e})")
+
+carpeta_imagenes = os.path.join(ruta_script, "imagenes")
+carpeta_fuentes = os.path.join(ruta_script, "fuentes")
 
 imagenes = {}
 imagen_fondo = None
@@ -330,74 +386,21 @@ fuente_opcion = fuentes_personalizadas.get("opcion", pygame.font.SysFont("Comic 
 fuente_puntaje = pygame.font.SysFont("Comic Sans MS", 28)
 fuente_mensaje = pygame.font.SysFont("Comic Sans MS", 26)
 
-preguntas = [
-    {
-        "pregunta": "┬┐Cu├íl es el astro m├ís grande que brilla de d├¡a?",
-        "imagen": "sol",
-        "opciones": [
-            {"tipo": "bola_fuego", "nombre": "Bola de Fuego"},
-            {"tipo": "sol", "nombre": "Sol"},
-            {"tipo": "nube", "nombre": "Nube"}
-        ],
-        "correcta": 1,
-        "explicacion": "┬íExacto! El Sol es la estrella que nos da luz y calor durante el d├¡a!"
-    },
-    {
-        "pregunta": "┬┐En qu├® planeta vivimos nosotros?",
-        "imagen": "planeta_tierra",
-        "opciones": [
-            {"tipo": "planeta_tierra", "nombre": "Planeta Tierra"},
-            {"tipo": "planeta_malo", "nombre": "Planeta Malo"},
-            {"tipo": "planeta_luna", "nombre": "Planeta Luna"}
-        ],
-        "correcta": 0,
-        "explicacion": "┬íMuy bien! Vivimos en el Planeta Tierra."
-    },
-    {
-        "pregunta": "┬┐Qu├® usan los astronautas para viajar al espacio?",
-        "imagen": "nave",
-        "opciones": [
-            {"tipo": "nave", "nombre": "Nave"},
-            {"tipo": "barco", "nombre": "Barco"},
-            {"tipo": "auto", "nombre": "Auto"}
-        ],
-        "correcta": 1,
-        "explicacion": "┬íCorrecto! Los astronautas viajan en cohetes super r├ípidos."
-    },
-    {
-        "pregunta": "┬┐Qu├® astro brillante vemos en el cielo de noche?",
-        "imagen": "nube",
-        "opciones": [
-            {"tipo": "sol", "nombre": "Sol"},
-            {"tipo": "luna", "nombre": "Luna"},
-            {"tipo": "nube", "nombre": "Nube"}
-        ],
-        "correcta": 1,
-        "explicacion": "┬íMuy bien! La Luna brilla en el cielo cuando oscurece."
-    },
-    {
-        "pregunta": "┬┐Qu├® personaje viaj├│ a la Luna?",
-        "imagen": "astronauta",
-        "opciones": [
-            {"tipo": "astronauta", "nombre": "Astronauta"},
-            {"tipo": "cavernicola", "nombre": "Cavern├¡cola"},
-            {"tipo": "futbolista", "nombre": "Futbolista"}
-        ],
-        "correcta": 0,
-        "explicacion": "┬íCorrecto! Los astronautas son los ├║nicos que han viajado a la Luna."
-    },
-    {
-        "pregunta": "┬┐Qu├® son los puntos brillantes que vemos en el cielo?",
-        "imagen": "estrella",
-        "opciones": [
-            {"tipo": "estrella", "nombre": "Estrella"},
-            {"tipo": "arcoiris", "nombre": "Arco iris"},
-            {"tipo": "nube", "nombre": "Nube"}
-        ],
-        "correcta": 0,
-        "explicacion": "┬íCorrecto! Las estrellas son bolitas de luz muy lejos en el espacio."
-    }
-]
+def cargar_preguntas():
+    try:
+        if getattr(sys, 'frozen', False):
+            ruta_base = sys._MEIPASS
+        else:
+            ruta_base = os.path.dirname(os.path.abspath(__file__))
+        ruta_json = os.path.join(ruta_base, "preguntas.json")
+        with open(ruta_json, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except Exception as e:
+        print(f"Error cargando preguntas.json: {e}")
+        return []
+
+preguntas = cargar_preguntas()
+cargar_y_pregenerar_voces(preguntas)
 
 class Boton:
     def __init__(self, x, y, ancho, alto, texto, color):
@@ -621,6 +624,15 @@ def pantalla_inicio():
     ejecutando = True
     boton_jugar = Boton(540, 580, 220, 70, "┬íJUGAR!", COLOR_BOTON)
     
+    logo_img = None
+    try:
+        logo_img = pygame.image.load(os.path.join(ruta_script, "imagenes", "logo_nacional.png")).convert_alpha()
+        orig_w, orig_h = logo_img.get_size()
+        proporcion = min(200 / orig_w, 200 / orig_h)
+        logo_img = pygame.transform.scale(logo_img, (max(1, int(orig_w * proporcion)), max(1, int(orig_h * proporcion))))
+    except:
+        pass
+    
     while ejecutando:
         dibujar_fondo_menu()
         
@@ -654,6 +666,32 @@ def pantalla_inicio():
         
         
         boton_jugar.dibujar(pantalla)
+
+        fuente_firma = fuentes_personalizadas.get("firma", pygame.font.SysFont("Comic Sans MS", 18))
+        y_base = ALTO - 15
+
+        def renderizar_con_sombra(texto, fuente, x, y, alinear="left"):
+            superficie = fuente.render(texto, True, BLANCO)
+            sombra = fuente.render(texto, True, NEGRO)
+            if alinear == "left":
+                rect = superficie.get_rect(bottomleft=(x, y))
+            elif alinear == "center":
+                rect = superficie.get_rect(midbottom=(x, y))
+            else:
+                rect = superficie.get_rect(bottomright=(x, y))
+            pantalla.blit(sombra, (rect.x + 1, rect.y + 1))
+            pantalla.blit(superficie, rect)
+
+        texto_izq = fuente_firma.render("Desarrollo de Software", True, BLANCO)
+        rect_izq = texto_izq.get_rect(bottomleft=(15, y_base))
+        pantalla.blit(fuente_firma.render("Desarrollo de Software", True, NEGRO), (rect_izq.x + 1, rect_izq.y + 1))
+        pantalla.blit(texto_izq, rect_izq)
+
+        if logo_img:
+            logo_rect = logo_img.get_rect(midbottom=(ANCHO // 2, y_base + 2))
+            pantalla.blit(logo_img, logo_rect)
+
+        renderizar_con_sombra("By Santi Martino", fuente_firma, ANCHO - 15, y_base, "right")
         
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
@@ -692,9 +730,13 @@ def pantalla_juego():
             
             pregunta_con_signos = "┬┐" + pregunta["pregunta"] + "?"
             
-            dibujar_imagen(pregunta["imagen"], ANCHO - 150, 250)
-
-            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, 450, 250, 600)
+            if pregunta_actual != pregunta_anterior:
+                pregunta_anterior = pregunta_actual
+                if pregunta_con_signos in sonidos_preguntas:
+                    sonidos_preguntas[pregunta_con_signos].play()
+            
+            dibujar_imagen(pregunta["imagen"], int(ANCHO * 0.25), int(ALTO * 0.32))
+            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, int(ANCHO * 0.62), int(ALTO * 0.32), int(ANCHO * 0.45))
             
             if opciones_actuales is None:
                 opciones_originales = pregunta["opciones"]
