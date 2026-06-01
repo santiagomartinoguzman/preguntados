@@ -1391,7 +1391,7 @@ def pantalla_inicio():
         pantalla.blit(texto_izq, rect_izq)
 
         if logo_nacional:
-            logo_rect = logo_nacional.get_rect(midbottom=(ANCHO // 2, y_base + 2))
+            logo_rect = logo_nacional.get_rect(midtop=(ANCHO // 2, ALTO - 80))
             pantalla.blit(logo_nacional, logo_rect)
 
         renderizar_con_sombra("By Santi Martino", fuente_firma, ANCHO - 15, y_base, "right")
@@ -1447,8 +1447,8 @@ def pantalla_juego():
                 if pregunta_con_signos in sonidos_preguntas:
                     sonidos_preguntas[pregunta_con_signos].play()
             
-            dibujar_imagen(pregunta["imagen"], ANCHO // 2, int(ALTO * 0.40))
-            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, ANCHO // 2, int(ALTO * 0.12), int(ANCHO * 0.8))
+            dibujar_imagen(pregunta["imagen"], int(ANCHO * 0.25), int(ALTO * 0.32))
+            renderizar_texto_centrado(pregunta_con_signos, fuentes_personalizadas["pregunta"], BLANCO, NEGRO, int(ANCHO * 0.62), int(ALTO * 0.32), int(ANCHO * 0.45))
             
             if opciones_actuales is None:
                 opciones_originales = pregunta["opciones"]
