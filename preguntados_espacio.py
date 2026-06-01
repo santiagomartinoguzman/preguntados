@@ -1342,6 +1342,15 @@ def pantalla_inicio():
     boton_jugar = Boton(ANCHO//2 - 100, ALTO - 150, 200, 60, "¡JUGAR!", COLOR_BOTON)
     inicializar_animacion_fondo()
     
+    logo_img = None
+    try:
+        logo_img = pygame.image.load(os.path.join(ruta_script, "imagenes", "logo_nacional.png")).convert_alpha()
+        orig_w, orig_h = logo_img.get_size()
+        proporcion = min(200 / orig_w, 200 / orig_h)
+        logo_img = pygame.transform.scale(logo_img, (max(1, int(orig_w * proporcion)), max(1, int(orig_h * proporcion))))
+    except:
+        pass
+    
     while ejecutando:
         dibujar_fondo_animado()
         actualizar_animacion_fondo()
@@ -1390,9 +1399,9 @@ def pantalla_inicio():
         pantalla.blit(fuente_firma.render("Desarrollo de Software", True, NEGRO), (rect_izq.x + 1, rect_izq.y + 1))
         pantalla.blit(texto_izq, rect_izq)
 
-        if logo_nacional:
-            logo_rect = logo_nacional.get_rect(midtop=(ANCHO // 2, ALTO - 80))
-            pantalla.blit(logo_nacional, logo_rect)
+        if logo_img:
+            logo_rect = logo_img.get_rect(midbottom=(ANCHO // 2, y_base + 2))
+            pantalla.blit(logo_img, logo_rect)
 
         renderizar_con_sombra("By Santi Martino", fuente_firma, ANCHO - 15, y_base, "right")
         
